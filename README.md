@@ -31,17 +31,17 @@ assets/*.mp4        项目卡片里的短视频（静音循环，约 12 秒、3�
 - **改配色或字体**：只改 `assets/site.css` 顶部的颜色变量和 `body` 的 `font`，两个语言会一起变。
 - **改了 `site.css` 或 `site.js` 之后**：把两个页面里 `site.css?v=…` 和 `site.js?v=…` 的版本号改成新的（比如当天日期）。GitHub Pages 让浏览器把这两个文件缓存 10 分钟，不改版本号的话，访客可能拿到新页面配旧样式，排版会乱。
 
-页面不走任何 CDN，国内访问不会因为加载 Google 字体而卡住。中文字体是霞鹜文楷（LXGW WenKai，OFL 开源许可，许可证在 `assets/lxgw-wenkai-OFL.txt`），只打包了页面上用到的字，两个字重共约 250 KB，放在本站 `assets/` 里。
+页面不走任何 CDN，国内访问不会因为加载 Google 字体而卡住。只有「合作高校与企业」滑动条里的单位名称用霞鹜文楷（LXGW WenKai，OFL 开源许可，许可证在 `assets/lxgw-wenkai-OFL.txt`），字体文件只含这些名称用到的字，约 11 KB。
 
-### 加了新的中文字以后
+### 加了新的合作单位以后
 
-字体里只有现有页面用到的字，新写进去的字会先用系统宋体显示。补字的方法：下载完整字体，按三个页面的现有文字重新裁剪，覆盖 `assets/lxgw-wenkai-*.woff2`，再把 `site.css` 里 `woff2?v=` 的版本号加一。
+新单位名称里如果有字体里没有的字，那几个字会用系统楷体显示。补字的方法：下载完整字体，按现有的单位名称重新裁剪，覆盖 `assets/lxgw-wenkai-partners.woff2`，再把 `site.css` 里 `woff2?v=` 的版本号加一。
 
 ```bash
 python3 -m venv /tmp/fontenv && /tmp/fontenv/bin/pip install fonttools brotli
-gh release download v1.530 -R lxgw/LxgwWenKai -p 'LXGWWenKai-Regular.ttf' -p 'LXGWWenKai-Medium.ttf' -D /tmp/lxgw
-cat index.html zh/index.html 404.html > /tmp/lxgw/chars.txt
-for w in Regular Medium; do /tmp/fontenv/bin/pyftsubset /tmp/lxgw/LXGWWenKai-$w.ttf --text-file=/tmp/lxgw/chars.txt --flavor=woff2 --layout-features='*' --no-hinting --desubroutinize --output-file=assets/lxgw-wenkai-$(echo $w | tr A-Z a-z).woff2; done
+gh release download v1.530 -R lxgw/LxgwWenKai -p 'LXGWWenKai-Medium.ttf' -D /tmp/lxgw
+grep -h -o '<div class="org"><img [^>]*><span>[^<]*' index.html zh/index.html | sed 's/.*<span>//' > /tmp/lxgw/names.txt
+/tmp/fontenv/bin/pyftsubset /tmp/lxgw/LXGWWenKai-Medium.ttf --text-file=/tmp/lxgw/names.txt --flavor=woff2 --layout-features='*' --no-hinting --desubroutinize --output-file=assets/lxgw-wenkai-partners.woff2
 ```
 
 ## 本地预览

@@ -1,19 +1,13 @@
 /* ------------------------------------------------------------------
    Layout: academicpages-style sidebar profile + main column.
-   Type: the serif stack from the Minimal Light theme for Latin text;
-   Chinese text in LXGW WenKai, self-hosted as a subset of only the
-   characters on the pages (assets/lxgw-wenkai-*.woff2, OFL licence in
+   Type: the serif stack from the Minimal Light theme. The partner names
+   in the sliding strip use LXGW WenKai, self-hosted as a subset of just
+   those names (assets/lxgw-wenkai-partners.woff2, OFL licence in
    assets/lxgw-wenkai-OFL.txt). No CDNs, so it loads fast from mainland China.
    ------------------------------------------------------------------ */
 @font-face {
-  font-family: "LXGW WenKai Web"; font-weight: 300 450; font-style: normal; font-display: swap;
-  src: url("lxgw-wenkai-regular.woff2?v=1") format("woff2");
-  unicode-range: U+2E80-2FFF, U+3000-303F, U+3040-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF;
-}
-@font-face {
-  font-family: "LXGW WenKai Web"; font-weight: 451 900; font-style: normal; font-display: swap;
-  src: url("lxgw-wenkai-medium.woff2?v=1") format("woff2");
-  unicode-range: U+2E80-2FFF, U+3000-303F, U+3040-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF;
+  font-family: "LXGW WenKai Web"; font-weight: 400 700; font-style: normal; font-display: swap;
+  src: url("lxgw-wenkai-partners.woff2?v=2") format("woff2");
 }
 :root {
   --bg: #ffffff;
@@ -57,7 +51,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font: 17px/1.68 "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia,
-        "LXGW WenKai Web", "LXGW WenKai", "Source Han Serif SC", "Noto Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", SimSun, serif;
+        "Source Han Serif SC", "Noto Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", SimSun, serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -220,6 +214,7 @@ html[lang|="zh"] .partners .label { letter-spacing: .12em; }
   display: flex; align-items: center; gap: 12px; padding: 10px 22px;
   white-space: nowrap; color: var(--head); font-size: .96rem;
 }
+.marquee .org span { font-family: "LXGW WenKai Web", "LXGW WenKai", "Kaiti SC", STKaiti, KaiTi, serif; font-weight: 500; font-size: 1.02rem; letter-spacing: .03em; }
 .marquee .org img { flex: none; height: 42px; background: #fff; box-shadow: 0 0 0 1px var(--border); }
 .marquee .org img.emblem { width: 42px; padding: 3px; border-radius: 50%; object-fit: contain; }
 .marquee .org img.wordmark { width: auto; padding: 10px 14px; border-radius: 21px; }
