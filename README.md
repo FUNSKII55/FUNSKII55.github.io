@@ -14,6 +14,8 @@ zh/index.html       中文主页
 assets/site.css     两个语言共用的样式（布局参考 academicpages，字体参考 Minimal Light）
 assets/site.js      滚动时高亮顶部导航的当前板块；项目短视频滚到屏幕上才播放
 assets/*.jpg|png    头像、论文配图、专利缩略图、项目图片、FUNSKII 标志
+assets/*-render.webp 产品卡片用的透明背景渲染图（放在深色底上，和 funskii.com 一致）
+assets/partner-*     「合作高校与企业」滑动条里的校徽和企业标志
 assets/*.mp4        项目卡片里的短视频（静音循环，约 12 秒、3–4 MB），每个配一张同名 -poster.jpg 封面
 .nojekyll           让 GitHub 原样发布，不经过 Jekyll 处理
 ```
@@ -24,6 +26,7 @@ assets/*.mp4        项目卡片里的短视频（静音循环，约 12 秒、3�
 - **加一条动态**：在 `<ul class="news">` 最上面复制一行 `<li>…</li>`。
 - **加一篇论文**：复制一个 `<article class="pub">…</article>`，换掉图片、标题、作者、简介。论文发表后，把「coming soon」改成 PDF / Code 链接。
 - **加一个项目**：复制一个 `<article class="card">…</article>`。图片最好是横图，会裁成 16:10。想放视频就照 Hermes 那张卡片写 `<video class="clip" …>`，视频尽量控制在 5 MB 以内（Mac 上可以用 `avconvert -p Preset640x480 --start 秒 --duration 秒` 截一段）。
+- **加一个合作单位**：在 `index.html` 和 `zh/index.html` 的 `<div class="partners">` 里，两组 `<div class="set">` 都要加同一个 `<div class="org">…</div>`（第二组用来无缝循环），`<ul class="sr-only">` 里也加上名字。校徽用 `class="emblem"`（圆形），文字标志用 `class="wordmark"`（白色长条）。
 - **换头像**：替换 `assets/avatar.jpg`（正方形或接近正方形最好）。
 - **改配色或字体**：只改 `assets/site.css` 顶部的颜色变量和 `body` 的 `font`，两个语言会一起变。
 
