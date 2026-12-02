@@ -1,0 +1,57 @@
+# 范卓轩 · 个人主页
+
+纯静态网站，不需要构建，放到 GitHub Pages 就能访问。英文版是默认首页，中文版在 `/zh/`。
+
+- 英文：<https://funskii55.github.io/>
+- 中文：<https://funskii55.github.io/zh/>
+
+## 文件结构
+
+```text
+index.html          英文主页（默认）
+zh/index.html       中文主页
+404.html            找不到页面时显示
+assets/site.css     两个语言共用的样式（布局参考 academicpages，字体参考 Minimal Light）
+assets/site.js      滚动时高亮顶部导航的当前板块；项目短视频滚到屏幕上才播放
+assets/*.jpg|png    头像、论文配图、专利缩略图、项目图片、FUNSKII 标志
+assets/*.mp4        项目卡片里的短视频（静音循环，约 12 秒、3–4 MB），每个配一张同名 -poster.jpg 封面
+.nojekyll           让 GitHub 原样发布，不经过 Jekyll 处理
+```
+
+## 怎么改
+
+- **改文字**：直接编辑 `index.html`（英文）和 `zh/index.html`（中文）。**两份要一起改**，否则中英文内容会不一致。
+- **加一条动态**：在 `<ul class="news">` 最上面复制一行 `<li>…</li>`。
+- **加一篇论文**：复制一个 `<article class="pub">…</article>`，换掉图片、标题、作者、简介。论文发表后，把「coming soon」改成 PDF / Code 链接。
+- **加一个项目**：复制一个 `<article class="card">…</article>`。图片最好是横图，会裁成 16:10。想放视频就照 Hermes 那张卡片写 `<video class="clip" …>`，视频尽量控制在 5 MB 以内（Mac 上可以用 `avconvert -p Preset640x480 --start 秒 --duration 秒` 截一段）。
+- **换头像**：替换 `assets/avatar.jpg`（正方形或接近正方形最好）。
+- **改配色或字体**：只改 `assets/site.css` 顶部的颜色变量和 `body` 的 `font`，两个语言会一起变。
+
+页面不加载任何外部字体或 CDN，国内访问不会因为加载 Google 字体而卡住。
+
+## 本地预览
+
+在本目录运行下面的命令，然后用浏览器打开 <http://localhost:8000>：
+
+```bash
+python3 -m http.server 8000
+```
+
+## 部署到 GitHub Pages
+
+第一次部署（仓库名必须是 `FUNSKII55.github.io`，并且要设为 Public）：
+
+```bash
+git init -b main
+git add .
+git commit -m "Personal homepage"
+gh repo create FUNSKII55.github.io --public --source=. --push
+```
+
+推送后约 1–2 分钟，打开 <https://funskii55.github.io> 即可。如果没有自动开启 Pages，到仓库 **Settings → Pages**，Source 选 *Deploy from a branch*，分支 `main`，目录 `/ (root)`。
+
+以后每次修改：
+
+```bash
+git add . && git commit -m "Update homepage" && git push
+```
