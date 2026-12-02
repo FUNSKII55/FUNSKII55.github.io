@@ -29,6 +29,7 @@ assets/*.mp4        项目卡片里的短视频（静音循环，约 12 秒、3�
 - **加一个合作单位**：在 `index.html` 和 `zh/index.html` 的 `<div class="partners">` 里，两组 `<div class="set">` 都要加同一个 `<div class="org">…</div>`（第二组用来无缝循环），`<ul class="sr-only">` 里也加上名字。校徽用 `class="emblem"`（圆形），文字标志用 `class="wordmark"`（白色长条）。
 - **换头像**：替换 `assets/avatar.jpg`（正方形或接近正方形最好）。
 - **改配色或字体**：只改 `assets/site.css` 顶部的颜色变量和 `body` 的 `font`，两个语言会一起变。
+- **改了 `site.css` 或 `site.js` 之后**：把两个页面里 `site.css?v=…` 和 `site.js?v=…` 的版本号改成新的（比如当天日期）。GitHub Pages 让浏览器把这两个文件缓存 10 分钟，不改版本号的话，访客可能拿到新页面配旧样式，排版会乱。
 
 页面不加载任何外部字体或 CDN，国内访问不会因为加载 Google 字体而卡住。
 

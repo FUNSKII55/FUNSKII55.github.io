@@ -179,7 +179,7 @@ main p { margin: 0 0 15px; }
     linear-gradient(180deg, #0b1016, #06080b);
 }
 .card .stage img {
-  width: 100%; height: 100%; aspect-ratio: auto; object-fit: contain; padding: 1% 4%;
+  width: 100%; height: 100%; aspect-ratio: auto; object-fit: contain; padding: 7% 7% 6%;
   background: none; border: 0; transition: transform .7s ease;
 }
 .card:hover .stage img { transform: scale(1.03); }
