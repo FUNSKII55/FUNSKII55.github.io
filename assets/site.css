@@ -1,8 +1,20 @@
 /* ------------------------------------------------------------------
    Layout: academicpages-style sidebar profile + main column.
-   Type: the serif stack from the Minimal Light theme.
-   No web fonts or CDNs, so the page loads fast from mainland China too.
+   Type: the serif stack from the Minimal Light theme for Latin text;
+   Chinese text in LXGW WenKai, self-hosted as a subset of only the
+   characters on the pages (assets/lxgw-wenkai-*.woff2, OFL licence in
+   assets/lxgw-wenkai-OFL.txt). No CDNs, so it loads fast from mainland China.
    ------------------------------------------------------------------ */
+@font-face {
+  font-family: "LXGW WenKai Web"; font-weight: 300 450; font-style: normal; font-display: swap;
+  src: url("lxgw-wenkai-regular.woff2?v=1") format("woff2");
+  unicode-range: U+2E80-2FFF, U+3000-303F, U+3040-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF;
+}
+@font-face {
+  font-family: "LXGW WenKai Web"; font-weight: 451 900; font-style: normal; font-display: swap;
+  src: url("lxgw-wenkai-medium.woff2?v=1") format("woff2");
+  unicode-range: U+2E80-2FFF, U+3000-303F, U+3040-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF;
+}
 :root {
   --bg: #ffffff;
   --soft: #f8f8f6;
@@ -45,7 +57,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font: 17px/1.68 "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia,
-        "Source Han Serif SC", "Noto Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", SimSun, serif;
+        "LXGW WenKai Web", "LXGW WenKai", "Source Han Serif SC", "Noto Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", SimSun, serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -197,7 +209,7 @@ main p { margin: 0 0 15px; }
 }
 html[lang|="zh"] .partners .label { letter-spacing: .12em; }
 .marquee {
-  overflow: hidden; border-block: 1px solid var(--line);
+  overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
           mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
 }
@@ -205,7 +217,7 @@ html[lang|="zh"] .partners .label { letter-spacing: .12em; }
 .marquee:hover .track { animation-play-state: paused; }
 .marquee .set { display: flex; }
 .marquee .org {
-  display: flex; align-items: center; gap: 12px; padding: 12px 26px; border-right: 1px solid var(--line);
+  display: flex; align-items: center; gap: 12px; padding: 10px 22px;
   white-space: nowrap; color: var(--head); font-size: .96rem;
 }
 .marquee .org img { flex: none; height: 42px; background: #fff; box-shadow: 0 0 0 1px var(--border); }
@@ -224,22 +236,6 @@ html[lang|="zh"] .partners .label { letter-spacing: .12em; }
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
-
-/* RedNote (Xiaohongshu) profile card */
-.social-card {
-  display: flex; align-items: center; gap: 14px; max-width: 480px; margin: 2px 0 20px; padding: 12px 16px;
-  border: 1px solid var(--border); border-radius: 10px; background: var(--soft); color: var(--text);
-}
-.social-card:hover { border-color: #ff2442; color: var(--text); text-decoration: none; }
-.social-card .xhs {
-  flex: none; display: grid; place-items: center; width: 50px; height: 50px; border-radius: 12px;
-  background: #ff2442; color: #fff; font: 700 .8rem/1 -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
-}
-.social-card .xhs[lang="en"] { font-size: .66rem; }
-.social-card .who { display: flex; flex-direction: column; min-width: 0; }
-.social-card b { color: var(--head); font-weight: 700; }
-.social-card small { color: var(--muted); font-size: .86rem; line-height: 1.45; }
-.social-card .go { margin-left: auto; padding-left: 6px; color: var(--link); font-size: 1.1rem; }
 
 /* ventures */
 .venture { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 18px; padding: 8px 0 22px; }
