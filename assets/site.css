@@ -244,6 +244,10 @@ html[lang|="zh"] .partners .label { letter-spacing: .12em; }
 .venture h3 { margin: 0; font-size: 1.15rem; color: var(--head); }
 .venture .role { color: var(--muted); font-size: .94rem; margin: 1px 0 8px; }
 .venture p { margin: 0 0 6px; font-size: .97rem; }
+.lab-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.lab-photos figure { margin: 0; }
+.lab-photos img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: 6px; border: 1px solid var(--border); background: var(--soft); }
+.lab-photos figcaption { margin-top: 6px; font-size: .85rem; color: var(--muted); }
 
 /* open source */
 .repos { list-style: none; margin: 0; padding: 0; }
@@ -306,5 +310,6 @@ footer a { color: var(--muted); }
   .news li, .skills li { grid-template-columns: 1fr; gap: 0; }
   .venture { grid-template-columns: 52px minmax(0, 1fr); gap: 14px; }
   .mark { width: 52px; height: 52px; border-radius: 12px; }
+  .lab-photos { grid-template-columns: 1fr; }
   footer .in { padding-left: 18px; padding-right: 18px; }
 }
