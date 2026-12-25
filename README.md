@@ -31,7 +31,7 @@ assets/*.mp4        项目卡片里的短视频（静音循环，约 12 秒、3�
 - **改配色或字体**：只改 `assets/site.css` 顶部的颜色变量和 `body` 的 `font`，两个语言会一起变。
 - **改了 `site.css` 或 `site.js` 之后**：把两个页面里 `site.css?v=…` 和 `site.js?v=…` 的版本号改成新的（比如当天日期）。GitHub Pages 让浏览器把这两个文件缓存 10 分钟，不改版本号的话，访客可能拿到新页面配旧样式，排版会乱。
 
-页面不走任何 CDN，国内访问不会因为加载 Google 字体而卡住。只有「合作高校与企业」滑动条里的单位名称用霞鹜文楷（LXGW WenKai，OFL 开源许可，许可证在 `assets/lxgw-wenkai-OFL.txt`），字体文件只含这些名称用到的字，约 11 KB。
+页面不走任何 CDN，国内访问不会因为加载 Google 字体而卡住。只有「合作高校与企业」滑动条里的单位名称用霞鹜文楷（LXGW WenKai，OFL 开源许可，许可证在 `assets/lxgw-wenkai-OFL.txt`），字体文件只含这些名称用到的字，约 16 KB。
 
 ### 加了新的合作单位以后
 

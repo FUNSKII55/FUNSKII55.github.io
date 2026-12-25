@@ -7,7 +7,7 @@
    ------------------------------------------------------------------ */
 @font-face {
   font-family: "LXGW WenKai Web"; font-weight: 400 700; font-style: normal; font-display: swap;
-  src: url("lxgw-wenkai-partners.woff2?v=2") format("woff2");
+  src: url("lxgw-wenkai-partners.woff2?v=3") format("woff2");
 }
 :root {
   --bg: #ffffff;
@@ -207,7 +207,7 @@ html[lang|="zh"] .partners .label { letter-spacing: .12em; }
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
           mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
 }
-.marquee .track { display: flex; width: max-content; animation: marquee 45s linear infinite; }
+.marquee .track { display: flex; width: max-content; animation: marquee 72s linear infinite; }
 .marquee:hover .track { animation-play-state: paused; }
 .marquee .set { display: flex; }
 .marquee .org {
