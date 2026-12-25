@@ -26,7 +26,7 @@ assets/*.mp4        项目卡片里的短视频（静音循环，约 12 秒、3�
 - **加一条动态**：在 `<ul class="news">` 最上面复制一行 `<li>…</li>`。
 - **加一篇论文**：复制一个 `<article class="pub">…</article>`，换掉图片、标题、作者、简介。论文发表后，把「coming soon」改成 PDF / Code 链接。
 - **加一个项目**：复制一个 `<article class="card">…</article>`。图片最好是横图，会裁成 16:10。想放视频就照可微物理（diffphys）那张卡片写 `<video class="clip" …>`，视频尽量控制在 5 MB 以内（Mac 上可以用 `avconvert -p Preset640x480 --start 秒 --duration 秒` 截一段）。
-- **加一个合作单位**：在 `index.html` 和 `zh/index.html` 的 `<div class="partners">` 里，两组 `<div class="set">` 都要加同一个 `<div class="org">…</div>`（第二组用来无缝循环），`<ul class="sr-only">` 里也加上名字。校徽用 `class="emblem"`（圆形），文字标志用 `class="wordmark"`（白色长条）。
+- **加一个合作单位**：在 `index.html` 和 `zh/index.html` 的 `<div class="partners">` 里挑一排加（上排 `<div class="track right">` 从左往右，下排 `<div class="track">` 从右往左）。这一排的两组 `<div class="set">` 都要加同一个 `<div class="org">…</div>`（第二组用来无缝循环）；两排长度尽量接近，滚动速度才一致，加得多了就把 `site.css` 里 `marquee 38s` 调大，`<ul class="sr-only">` 里也加上名字。校徽用 `class="emblem"`（圆形），文字标志用 `class="wordmark"`（白色长条）。
 - **换头像**：替换 `assets/avatar.jpg`（正方形或接近正方形最好）。
 - **改配色或字体**：只改 `assets/site.css` 顶部的颜色变量和 `body` 的 `font`，两个语言会一起变。
 - **改了 `site.css` 或 `site.js` 之后**：把两个页面里 `site.css?v=…` 和 `site.js?v=…` 的版本号改成新的（比如当天日期）。GitHub Pages 让浏览器把这两个文件缓存 10 分钟，不改版本号的话，访客可能拿到新页面配旧样式，排版会乱。

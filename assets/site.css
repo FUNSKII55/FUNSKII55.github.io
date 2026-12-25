@@ -195,7 +195,9 @@ main p { margin: 0 0 15px; }
   color: rgba(255, 255, 255, .8); background: rgba(5, 7, 10, .8); border: 1px solid rgba(255, 255, 255, .25);
 }
 
-/* partner strip: a continuously sliding row, paused on hover */
+/* partner strip: two sliding rows, the upper one left to right (.right), the lower one right
+   to left; only the row under the pointer pauses. Keep the rows about equally long, so they
+   move at about the same speed. */
 .partners { margin: 16px 0 18px; }
 .partners .label {
   margin: 0 0 8px; font: 600 .7rem/1.2 -apple-system, "Helvetica Neue", Arial, sans-serif;
@@ -207,8 +209,10 @@ html[lang|="zh"] .partners .label { letter-spacing: .12em; }
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
           mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
 }
-.marquee .track { display: flex; width: max-content; animation: marquee 72s linear infinite; }
-.marquee:hover .track { animation-play-state: paused; }
+.marquee .track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+.marquee .track + .track { margin-top: 6px; }
+.marquee .track.right { animation-direction: reverse; }
+.marquee .track:hover { animation-play-state: paused; }
 .marquee .set { display: flex; }
 .marquee .org {
   display: flex; align-items: center; gap: 12px; padding: 10px 22px;
